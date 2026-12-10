@@ -1,0 +1,18 @@
+# Embeddings course — tested with Python 3.12 on CPU (Dec 2026):
+#   torch 2.15 (CPU), sentence-transformers 6.3, faiss-cpu 1.16, numpy 2.5
+# For a smaller CPU-only PyTorch install, first run:
+#   pip install torch --index-url https://download.pytorch.org/whl/cpu
+torch
+sentence-transformers>=5.0
+transformers
+numpy
+faiss-cpu
+rank-bm25
+scikit-learn
+matplotlib
+pillow
+datasets
+accelerate
+fastapi
+uvicorn
+httpx

@@ -2,9 +2,10 @@
 
 # Inference Engineering
 
-**A complete, open guide to serving large language models fast, cheaply and reliably: from your first `vllm serve` to designing GPU fleets, plus a source-checked case study of how DeepSeek runs inference at scale.**
+**A complete, open guide to serving large language models fast, cheaply and reliably: from your first `vllm serve` to designing GPU fleets. Plus a source-checked case study of how DeepSeek runs inference at scale, and a hands-on embeddings course with 27 runnable Python scripts.**
 
-![Chapters](https://img.shields.io/badge/chapters-24-blue)
+![Chapters](https://img.shields.io/badge/chapters-39-blue)
+![Scripts](https://img.shields.io/badge/runnable%20scripts-27%20passing-brightgreen)
 ![Levels](https://img.shields.io/badge/levels-junior%20→%20senior-success)
 ![Format](https://img.shields.io/badge/format-Markdown-lightgrey)
 ![Updated](https://img.shields.io/badge/updated-Dec%202026-orange)
@@ -38,7 +39,11 @@ This repository teaches you to answer them **from first principles and with meas
 │   ├── 03-senior/                    systems, scale, leadership
 │   └── appendix/                     glossary, formulas, reading list
 │
-└── DeepSeek-Inference-Docs/        ← Part B: case study (9 chapters, source-checked)
+├── DeepSeek-Inference-Docs/        ← Part B: case study (9 chapters, source-checked)
+│
+└── Embeddings-Course/              ← Part C: hands-on course (15 chapters + 27 runnable scripts)
+    ├── 01-junior/  02-mid/  03-senior/
+    └── code/                         every concept has a script you can run on a laptop CPU
 ```
 
 ### Part A — [Inference Engineering: From Junior to Senior](Inference-Engineering-Docs/README.md)
@@ -79,6 +84,30 @@ One of the few frontier labs to publish real production numbers: deployment topo
 | 9 | [Lessons and Running It Yourself](DeepSeek-Inference-Docs/09-lessons-and-running-it-yourself.md) | Ten lessons, hardware sizing, vLLM/SGLang commands |
 | — | [Sources](DeepSeek-Inference-Docs/sources.md) | Every primary source used |
 
+### Part C — [Embeddings: A Hands-On Course](Embeddings-Course/README.md)
+
+Learn embeddings by running code. Each concept is followed by a short Python script that runs on a laptop CPU with free models and no API keys. All 27 scripts were run, and each chapter shows the real output.
+
+| Level | Chapter | You will build |
+|---|---|---|
+| 🟢 Junior | [1. What Are Embeddings?](Embeddings-Course/01-junior/01-what-are-embeddings.md) | king − man + woman by hand; plot real embeddings |
+| 🟢 Junior | [2. Similarity Math](Embeddings-Course/01-junior/02-similarity-math.md) | Cosine, dot product and distance from scratch |
+| 🟢 Junior | [3. From Words to Sentences](Embeddings-Course/01-junior/03-from-words-to-sentences.md) | Tokenization → transformer → pooling, rebuilt by hand |
+| 🟢 Junior | [4. Using Embedding Models](Embeddings-Course/01-junior/04-using-embedding-models.md) | Truncation, batching, comparing models |
+| 🟢 Junior | [5. Semantic Search From Scratch](Embeddings-Course/01-junior/05-semantic-search.md) | A 20-line search engine vs BM25 |
+| 🟡 Mid | [6. Vector Search at Scale](Embeddings-Course/02-mid/06-vector-search-at-scale.md) | FAISS: exact vs HNSW vs IVF vs PQ |
+| 🟡 Mid | [7. Measuring Retrieval Quality](Embeddings-Course/02-mid/07-retrieval-evaluation.md) | Recall@k, MRR, nDCG from scratch |
+| 🟡 Mid | [8. RAG: Chunking, Hybrid, Reranking](Embeddings-Course/02-mid/08-rag-chunking-hybrid-reranking.md) | BM25 + dense fusion and a cross-encoder |
+| 🟡 Mid | [9. Fine-Tuning Embeddings](Embeddings-Course/02-mid/09-fine-tuning-embeddings.md) | Teach a model your jargon (hit@1 0.33 → 1.00) |
+| 🟡 Mid | [10. Compression](Embeddings-Course/02-mid/10-compression-quantization-matryoshka.md) | int8 and binary vectors, rescoring, Matryoshka |
+| 🔴 Senior | [11. Serving Embedding Models](Embeddings-Course/03-senior/11-serving-embedding-models.md) | FastAPI server with micro-batching and caching |
+| 🔴 Senior | [12. Vector Databases in Production](Embeddings-Course/03-senior/12-vector-databases-in-production.md) | Filtering, updates, model versioning |
+| 🔴 Senior | [13. Multimodal and Advanced](Embeddings-Course/03-senior/13-multimodal-and-advanced-embeddings.md) | CLIP image search, late interaction |
+| 🔴 Senior | [14. Cost, Scale and System Design](Embeddings-Course/03-senior/14-cost-scale-and-system-design.md) | Capacity and cost calculator |
+| 🔴 Senior | [15. Capstone Project](Embeddings-Course/03-senior/15-capstone-project.md) | A complete, evaluated retrieval system |
+
+**Quick start:** `cd Embeddings-Course && pip install -r requirements.txt && cd code && python ch05_semantic_search.py`
+
 ---
 
 ## Reading paths
@@ -90,6 +119,8 @@ One of the few frontier labs to publish real production numbers: deployment topo
 | **Optimizing performance** | Chapters 3, 9, 6 | Chapters 8, 10, 11 |
 | **Designing a platform or planning capacity** | Chapters 11–15 | All of Part B |
 | **Curious how DeepSeek is so cheap** | Part B, chapters 2, 3, 6 | Part A chapters 7 and 11 for background |
+| **Building search or RAG** | Part C, chapters 5–8 | Chapters 10–12 |
+| **Learning by coding** | Part C from chapter 1, running every script | Capstone (Part C, chapter 15) |
 | **Preparing for interviews** | Appendix B formulas + Chapter 15 | Chapter-end exercises |
 
 ---
@@ -118,7 +149,7 @@ One of the few frontier labs to publish real production numbers: deployment topo
 
 - Hardware figures are approximate public spec values; always measure on your own system.
 - Engine flags (vLLM, SGLang, TensorRT-LLM) change often; check the current docs before copying commands.
-- Code samples are illustrative and have **not** all been run end to end.
+- In Parts A and B, code samples are illustrative and have **not** all been run end to end. In Part C, every script was run and `python Embeddings-Course/tools/run_all.py` checks them all.
 - In Part B, values not stated by DeepSeek are marked **(our estimate)** or **(our reading)**.
 
 Found an error or something out of date? Please open an issue or a pull request.
